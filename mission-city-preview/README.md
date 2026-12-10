@@ -8,11 +8,8 @@ Open `index.html` to preview. Upload the contents of this folder to a GitHub Pag
 - `assets/pastor.jpeg`: original pastor photograph provided by the user.
 
 ## Content and integration status
-- All nine ministry sections and original site navigation destinations are linked from the redesigned page.
-- Who We Are, Meet the Pastor, What to Expect, service times, and Give remain linked to the original site.
-- The live YouTube and Podbean sermon page is linked and can be loaded inside an iframe on demand (subject to the original site's embedding policy).
-- Podcast subscription currently links to the Podbean podcast home; the direct RSS XML URL was not verified and must be configured before calling it a direct RSS link.
-- The YouTube and audio publishing systems have NOT been migrated or reimplemented as native automatic feeds. Doing so requires verified YouTube channel/playlist IDs and Podbean feed URL or API, plus CORS-compatible feed processing.
-- The Give link points to the Acceptiva platform homepage, not a verified church-specific payment page; replace with the existing site's exact Give destination before production.
-- Some original ministry pages could not be inspected; their cards link to plausible existing original-site paths, which should be tested before launch.
+- The preview includes dedicated `pastor.html` and `location.html` pages, along with the church overview and nine ministry summaries on the homepage.
+- The sermon section embeds YouTube videos and plays the church’s Podbean audio in a searchable episode list. The video and episode selections are maintained in `index.html`. The YouTube channel and full podcast archive link to the publishers for new releases.
+- For YouTube playback during development, serve this directory over HTTP so the embed receives a referrer. For example, run `python3 -m http.server 8000` and open `http://localhost:8000`.
+- The Giving section directs donors to the church’s Acceptiva form.
 - This is a single-page front-end preview, not a complete multi-page content migration.

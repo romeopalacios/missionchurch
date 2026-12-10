@@ -1,1 +1,73 @@
-const toggle=document.querySelector('.menu-toggle');const menu=document.querySelector('.menu');toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰'});document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('load-sermons').addEventListener('click',e=>{const box=document.getElementById('sermon-frame');box.hidden=!box.hidden;if(!box.hidden){const frame=box.querySelector('iframe');if(!frame.src)frame.src=frame.dataset.src;e.currentTarget.textContent='Hide live sermon archive ↑'}else e.currentTarget.textContent='Load live sermon archive ↓'});
+const toggle = document.querySelector('.menu-toggle');
+const menu = document.querySelector('.menu');
+
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? '✕' : '☰';
+}
+
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const videoPlayer = document.getElementById('video-player');
+if (videoPlayer) {
+  const videoFrame = videoPlayer.querySelector('iframe');
+  const videoTitle = document.getElementById('video-title');
+  const videoLink = document.getElementById('video-link');
+  const videos = [...document.querySelectorAll('[data-video]')];
+  const moreVideos = document.getElementById('more-videos');
+
+  const additionalVideos = videos.slice(4);
+  additionalVideos.forEach(link => { link.parentElement.hidden = true; });
+  moreVideos.hidden = additionalVideos.length === 0;
+  moreVideos.addEventListener('click', () => {
+    const expanded = moreVideos.getAttribute('aria-expanded') === 'false';
+    additionalVideos.forEach(link => { link.parentElement.hidden = !expanded; });
+    moreVideos.setAttribute('aria-expanded', String(expanded));
+    moreVideos.textContent = expanded ? 'Show fewer videos' : 'Show more videos';
+    if (expanded) additionalVideos[0].focus();
+  });
+
+  videos.forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+
+    const title = link.querySelector('strong').textContent;
+    videoTitle.textContent = title;
+    videoFrame.title = title;
+    videoFrame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`;
+    videoLink.href = link.href;
+    videos.forEach(video => video.removeAttribute('aria-current'));
+    link.setAttribute('aria-current', 'true');
+    videoPlayer.scrollIntoView({ block: 'start' });
+    videoFrame.focus({ preventScroll: true });
+  }));
+
+  const episodePlayer = document.getElementById('episode-player');
+  const episodeTitle = document.getElementById('episode-title');
+  const search = document.getElementById('episode-search');
+  const episodes = [...document.querySelectorAll('[data-audio]')];
+  const empty = document.getElementById('episode-empty');
+
+  episodes.forEach(button => button.addEventListener('click', () => {
+    if (episodePlayer.src !== button.dataset.audio) {
+      episodePlayer.src = button.dataset.audio;
+      episodeTitle.textContent = button.querySelector('strong').textContent;
+      episodes.forEach(episode => episode.removeAttribute('aria-current'));
+      button.setAttribute('aria-current', 'true');
+    }
+    episodePlayer.play().catch(() => {
+      // The native audio controls remain available if playback is interrupted.
+    });
+  }));
+
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    episodes.forEach(button => {
+      button.parentElement.hidden = !button.textContent.toLowerCase().includes(query);
+    });
+    empty.hidden = episodes.some(button => !button.parentElement.hidden);
+  });
+}
