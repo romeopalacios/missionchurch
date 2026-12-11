@@ -70,6 +70,8 @@
   background: #090709;
 }
 
+.sermon-player iframe[hidden], #load-video[hidden] { display: none; }
+#load-video { margin: 16px 20px 0; }
 .sermon-player iframe:focus-visible { outline-offset: -4px; }
 .video-caption { padding: 10px 20px; }
 .video-caption p { margin: 0; font-size: clamp(16px, 3vw, 22px); font-weight: 700; }

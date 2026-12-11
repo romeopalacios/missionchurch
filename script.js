@@ -14,10 +14,29 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const videoPlayer = document.getElementById('video-player');
 if (videoPlayer) {
   const videoFrame = videoPlayer.querySelector('iframe');
+  const loadVideo = document.getElementById('load-video');
   const videoTitle = document.getElementById('video-title');
   const videoLink = document.getElementById('video-link');
   const videos = [...document.querySelectorAll('[data-video]')];
   const moreVideos = document.getElementById('more-videos');
+
+  function showVideo(source) {
+    videoFrame.src = source;
+    videoFrame.hidden = false;
+    loadVideo.hidden = true;
+  }
+
+  if (window.matchMedia('(max-width: 800px)').matches) {
+    loadVideo.hidden = false;
+    loadVideo.addEventListener('click', () => {
+      const source = new URL(videoFrame.dataset.src);
+      source.searchParams.set('autoplay', '1');
+      showVideo(source.href);
+      videoFrame.focus({ preventScroll: true });
+    });
+  } else {
+    showVideo(videoFrame.dataset.src);
+  }
 
   const additionalVideos = videos.slice(4);
   additionalVideos.forEach(link => { link.parentElement.hidden = true; });
@@ -37,7 +56,7 @@ if (videoPlayer) {
     const title = link.querySelector('strong').textContent;
     videoTitle.textContent = title;
     videoFrame.title = title;
-    videoFrame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`;
+    showVideo(`https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`);
     videoLink.href = link.href;
     videos.forEach(video => video.removeAttribute('aria-current'));
     link.setAttribute('aria-current', 'true');
