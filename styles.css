@@ -365,7 +365,9 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (max-width: 520px) and (prefers-reduced-motion: no-preference) {
-  .hero-inner, .phone-fade, .menu.open { animation: fade-in 420ms ease-out; }
+  .hero-inner, .menu.open { animation: fade-in 420ms ease-out; }
+  .phone-fade { opacity: var(--phone-scroll-opacity, 1); transition: opacity 120ms linear; }
+  .phone-fade:focus-within { opacity: 1; transition: none; }
 }
 
 @keyframes fade-in {

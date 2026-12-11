@@ -142,19 +142,17 @@ if (heroPhoto) {
 }
 
 if ('IntersectionObserver' in window) {
-  const phoneMotion = window.matchMedia('(max-width: 520px) and (prefers-reduced-motion: no-preference)');
-  if (phoneMotion.matches) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('phone-fade');
-          observer.unobserve(entry.target);
-        }
-      }
-    });
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      target.style.setProperty('--phone-scroll-opacity', String(0.5 + intersectionRatio * 0.5));
+    }
+  }, {
+    rootMargin: '-48px 0px -48px',
+    threshold: Array.from({ length: 21 }, (_, index) => index / 20),
+  });
 
-    document.querySelectorAll('.home-links a, .gathering-list li, .ministry-card, .about-image').forEach(tile => {
-      observer.observe(tile);
-    });
-  }
+  document.querySelectorAll('.home-links a, .gathering-list li, .ministry-card, .about-image').forEach(tile => {
+    tile.classList.add('phone-fade');
+    observer.observe(tile);
+  });
 }
