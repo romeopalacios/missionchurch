@@ -319,15 +319,19 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 520px) {
   .hero {
-    min-height: clamp(390px, 65svh, 530px);
-    align-items: end;
+    min-height: 0;
+    background-color: #20171c;
+    background-position: center top;
+    background-size: 100% auto;
   }
 
-  .hero-shade {
-    background: linear-gradient(180deg, rgba(20, 12, 15, .24), rgba(20, 12, 15, .91));
+  .hero::before {
+    content: "";
+    aspect-ratio: 1536 / 741;
   }
 
-  .hero-inner { padding: 48px 0 34px; }
+  .hero-shade { display: none; }
+  .hero-inner { padding: 28px 0 32px; }
   .hero h1 { font-size: clamp(33px, 9.8vw, 50px); margin-bottom: 16px; }
   .hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .hero .btn { padding-inline: 8px; }
