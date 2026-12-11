@@ -124,14 +124,26 @@ const heroPhoto = document.querySelector('.hero-shade');
 if (heroPhoto) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const drone = heroPhoto.querySelector('.hero-drone');
+  const skipVideo = document.querySelector('.hero-video-skip');
   let frame = 0;
 
-  if (drone && !reducedMotion.matches && !navigator.connection?.saveData) {
+  if (drone && skipVideo && !reducedMotion.matches && !navigator.connection?.saveData) {
     function showSanctuaryPhoto() {
       heroPhoto.classList.remove('drone-playing');
+      if (document.activeElement === skipVideo) {
+        document.querySelector('.hero .primary').focus({ preventScroll: true });
+      }
+      skipVideo.hidden = true;
     }
 
-    drone.addEventListener('playing', () => heroPhoto.classList.add('drone-playing'));
+    drone.addEventListener('playing', () => {
+      heroPhoto.classList.add('drone-playing');
+      skipVideo.hidden = false;
+    });
+    skipVideo.addEventListener('click', () => {
+      drone.pause();
+      showSanctuaryPhoto();
+    });
     drone.addEventListener('ended', showSanctuaryPhoto);
     drone.addEventListener('error', showSanctuaryPhoto);
     reducedMotion.addEventListener('change', () => {
