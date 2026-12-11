@@ -388,3 +388,62 @@ a:focus-visible, button:focus-visible {
   height: auto;
   border-radius: 12px;
 }
+
+.media-button[hidden] { display: none; }
+.episode-list { max-height: none; overflow: visible; }
+.hero .hero-service { display: none; }
+
+@media (max-width: 800px) {
+  .menu-toggle {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--wine);
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .menu {
+    padding: 10px max(18px, calc((100% - 600px) / 2)) 20px;
+    box-shadow: 0 12px 28px #25212424;
+  }
+
+  .menu a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding-inline: 12px;
+  }
+
+  .menu .give { justify-content: center; }
+}
+
+@media (max-width: 520px) {
+  .hero .hero-service {
+    display: block;
+    margin-top: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .hero .hero-intro { text-wrap: pretty; }
+  .hero .btn { min-height: 50px; }
+
+  .sermons .wrap { width: calc(100% - 32px); }
+  .sermon-heading { flex-direction: column; align-items: stretch; }
+  .sermon-jumps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sermon-jumps a, .media-button { min-height: 48px; }
+  .media-button { width: 100%; }
+  .sermon-player iframe { min-height: 0; }
+  .video-caption { gap: 4px; }
+  .video-caption .text-link { width: 100%; }
+  .video-list strong { padding: 10px; overflow-wrap: anywhere; }
+  .podcast-archive input { font-size: 16px; }
+  .episode-list button { min-height: 52px; }
+}

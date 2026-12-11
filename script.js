@@ -4,7 +4,7 @@ const menu = document.querySelector('.menu');
 function setMenu(open) {
   menu.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? '✕' : '☰';
+  toggle.textContent = open ? 'Close' : 'Menu';
 }
 
 toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
@@ -50,6 +50,19 @@ if (videoPlayer) {
   const search = document.getElementById('episode-search');
   const episodes = [...document.querySelectorAll('[data-audio]')];
   const empty = document.getElementById('episode-empty');
+  const moreEpisodes = document.getElementById('more-episodes');
+  const initialEpisodeCount = 5;
+
+  function showEpisodes() {
+    const query = search.value.trim().toLowerCase();
+    const expanded = moreEpisodes.getAttribute('aria-expanded') === 'true';
+    episodes.forEach((button, index) => {
+      const matches = query ? button.textContent.toLowerCase().includes(query) : expanded || index < initialEpisodeCount;
+      button.parentElement.hidden = !matches;
+    });
+    moreEpisodes.hidden = Boolean(query) || episodes.length <= initialEpisodeCount;
+    empty.hidden = episodes.some(button => !button.parentElement.hidden);
+  }
 
   episodes.forEach(button => button.addEventListener('click', () => {
     if (episodePlayer.src !== button.dataset.audio) {
@@ -58,25 +71,34 @@ if (videoPlayer) {
       episodes.forEach(episode => episode.removeAttribute('aria-current'));
       button.setAttribute('aria-current', 'true');
     }
+    if (window.matchMedia('(max-width: 520px)').matches) {
+      episodeTitle.scrollIntoView({ block: 'nearest' });
+    }
     episodePlayer.play().catch(() => {
       // The native audio controls remain available if playback is interrupted.
     });
   }));
 
-  search.addEventListener('input', () => {
-    const query = search.value.trim().toLowerCase();
-    episodes.forEach(button => {
-      button.parentElement.hidden = !button.textContent.toLowerCase().includes(query);
-    });
-    empty.hidden = episodes.some(button => !button.parentElement.hidden);
+  search.addEventListener('input', showEpisodes);
+  moreEpisodes.addEventListener('click', () => {
+    const expanded = moreEpisodes.getAttribute('aria-expanded') === 'false';
+    moreEpisodes.setAttribute('aria-expanded', String(expanded));
+    moreEpisodes.textContent = expanded ? 'Show fewer episodes' : 'Show more episodes';
+    showEpisodes();
+    if (expanded) episodes[initialEpisodeCount].focus();
   });
+  showEpisodes();
 }
 
-menu.addEventListener('keydown', event => {
+document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.classList.contains('open')) {
     setMenu(false);
     toggle.focus();
   }
+});
+
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
 });
 
 if ('IntersectionObserver' in window) {

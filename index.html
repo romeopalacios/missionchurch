@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f7"><title>Mission City Church | San Fernando, CA</title><meta name="description" content="Mission City Church — worship Sundays at 10 AM in San Fernando, California."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body>
-<header class="header"><div class="wrap nav"><a class="brand" href="#home" aria-label="Mission City Church home"><img src="assets/logo.png" alt="Mission City Church original building logo"><span>MISSION CITY<br>CHURCH</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation">☰</button><nav id="menu" class="menu" aria-label="Main navigation">
+<header class="header"><div class="wrap nav"><a class="brand" href="#home" aria-label="Mission City Church home"><img src="assets/logo.png" alt="Mission City Church original building logo"><span>MISSION CITY<br>CHURCH</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" class="menu" aria-label="Main navigation">
   <a href="location.html">Plan a Visit</a>
   <a href="#about">About</a>
   <a href="#ministries">Ministries</a>
@@ -12,7 +12,8 @@
   <div class="hero-shade"></div>
   <div class="wrap hero-inner">
     <h1 id="welcome-title">A place to belong.<br><em>A faith to grow.</em></h1>
-    <p>Rooted in the gospel. Growing in grace. Gathering together in San Fernando since 1981.</p>
+    <p class="hero-service">Sunday worship at 10:00 AM</p>
+    <p class="hero-intro">Rooted in the gospel. Growing in grace. Gathering together in San Fernando since 1981.</p>
     <div class="actions">
       <a class="btn primary" href="location.html">Plan Your Visit</a>
       <a class="btn outline" href="#watch">Watch a Service</a>
@@ -126,8 +127,8 @@
     <div class="sermon-heading">
       <h2 id="sermons-title">Sermons</h2>
       <nav class="sermon-jumps" aria-label="Sermon formats">
-        <a href="#watch">Watch</a>
-        <a href="#listen">Listen</a>
+        <a href="#watch">Watch videos</a>
+        <a href="#listen">Listen to audio</a>
       </nav>
     </div>
 
@@ -195,6 +196,7 @@
             <li><button type="button" data-audio="https://mcdn.podbean.com/mf/web/i2tk9tpdm66zbgwn/20260830_teaching62lt7.m4a"><strong>PHILIPPIANS (PART 1) – PHIL. 1:1-26</strong><span>August 30, 2026</span></button></li>
             <li><button type="button" data-audio="https://mcdn.podbean.com/mf/web/m6d9hxva69gjqqy8/all_thingsazqob.mp3"><strong>All Things Work Together For Good…</strong><span>August 23, 2026</span></button></li>
           </ul>
+          <button class="media-button" id="more-episodes" aria-controls="episode-list" aria-expanded="false" type="button" hidden>Show more episodes</button>
         </div>
       </div>
     </section>
