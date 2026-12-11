@@ -1,5 +1,15 @@
 (() => {
   if (!window.matchMedia('(max-width: 800px)').matches) return;
+
+  // An old bookmark or shared homepage link can still carry the About anchor.
+  // Keep About links from another page on this site working as section links.
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const fromSite = document.referrer.startsWith(window.location.origin + '/');
+  if (window.location.hash === '#about' && (!fromSite || navigation?.type === 'reload')) {
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, '', pathname + search);
+  }
+
   const opensAtTop = () => !window.location.hash || window.location.hash === '#home';
   window.history.scrollRestoration = 'manual';
 
