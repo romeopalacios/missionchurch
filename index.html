@@ -14,20 +14,50 @@
 <meta name="twitter:image" content="https://romeopalacios.github.io/missionchurch/assets/mission-city-church-share.jpg">
 <meta name="twitter:image:alt" content="Mission City Church in white lettering over a photo of the sanctuary during worship">
 <script>
-  const opensAtTop = () => !window.location.hash || window.location.hash === '#home';
-
-  if (window.matchMedia('(max-width: 800px)').matches) {
+  (() => {
+    if (!window.matchMedia('(max-width: 800px)').matches) return;
+    const opensAtTop = () => !window.location.hash || window.location.hash === '#home';
     window.history.scrollRestoration = 'manual';
 
-    window.addEventListener('pageshow', () => {
-      if (!opensAtTop()) return;
+    let releaseTimer;
+    const navigationEvents = ['touchstart', 'pointerdown', 'wheel', 'keydown', 'hashchange'];
 
-      // Apply the reset after the browser finishes restoring the page.
-      window.requestAnimationFrame(() => {
-        if (opensAtTop()) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      });
+    function keepAtTop() {
+      if (opensAtTop() && window.scrollY !== 0) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    function release() {
+      window.clearTimeout(releaseTimer);
+      window.removeEventListener('scroll', keepAtTop);
+      navigationEvents.forEach(type => window.removeEventListener(type, release, true));
+      window.removeEventListener('pageshow', finishOpening);
+    }
+
+    function finishOpening() {
+      keepAtTop();
+      // Mobile browsers can apply a saved offset asynchronously after pageshow.
+      releaseTimer = window.setTimeout(release, 800);
+    }
+
+    function startOpening() {
+      if (!opensAtTop()) return;
+      navigationEvents.forEach(type => window.addEventListener(type, release, { capture: true, passive: true }));
+      window.addEventListener('scroll', keepAtTop, { passive: true });
+      keepAtTop();
+    }
+
+    startOpening();
+    window.addEventListener('pageshow', finishOpening, { once: true });
+    window.addEventListener('pagehide', release);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted && opensAtTop()) {
+        startOpening();
+        finishOpening();
+      }
     });
-  }
+  })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body id="home">
 <header class="header"><div class="wrap nav"><a class="brand" href="#home" aria-label="Mission City Church home"><img src="assets/logo.png" alt="Mission City Church original building logo"><span>MISSION CITY<br>CHURCH</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" class="menu" aria-label="Main navigation">
