@@ -1,14 +1,17 @@
 (() => {
-  if (!window.matchMedia('(max-width: 800px)').matches) return;
+  if (!window.matchMedia('(max-width: 800px), (hover: none) and (pointer: coarse)').matches) return;
 
   // An old bookmark or shared homepage link can still carry the About anchor.
   // Keep About links from another page on this site working as section links.
   const navigation = performance.getEntriesByType('navigation')[0];
   const fromSite = document.referrer.startsWith(window.location.origin + '/');
-  if (window.location.hash === '#about' && (!fromSite || navigation?.type === 'reload')) {
+  function clearAboutAnchor() {
+    if (window.location.hash !== '#about') return;
     const { pathname, search } = window.location;
     window.history.replaceState(window.history.state, '', pathname + search);
   }
+
+  if (!fromSite || navigation?.type === 'reload') clearAboutAnchor();
 
   const opensAtTop = () => !window.location.hash || window.location.hash === '#home';
   window.history.scrollRestoration = 'manual';
@@ -38,4 +41,10 @@
   startOpening();
   window.addEventListener('pageshow', startOpening);
   window.addEventListener('pagehide', release);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    // Reopening a browser tab can make it visible without firing pageshow.
+    clearAboutAnchor();
+    startOpening();
+  });
 })();
