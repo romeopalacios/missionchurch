@@ -360,3 +360,31 @@ a:focus-visible, button:focus-visible {
   from { opacity: .5; }
   to { opacity: 1; }
 }
+
+.ministry-card:hover {
+  border-color: var(--wine);
+}
+
+.ministry-card.highlight:hover {
+  border-color: var(--ink);
+}
+
+.ministry-card:hover h3, .ministry-card:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.ministry-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 16px;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.ministry-photo {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
