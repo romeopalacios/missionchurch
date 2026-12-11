@@ -129,6 +129,7 @@ if (heroPhoto) {
 
   if (drone && skipVideo && !reducedMotion.matches && !navigator.connection?.saveData) {
     function showSanctuaryPhoto() {
+      drone.removeEventListener('timeupdate', dissolveBeforeEnd);
       heroPhoto.classList.remove('drone-playing');
       if (document.activeElement === skipVideo) {
         document.querySelector('.hero .primary').focus({ preventScroll: true });
@@ -136,10 +137,16 @@ if (heroPhoto) {
       skipVideo.hidden = true;
     }
 
+    function dissolveBeforeEnd() {
+      // Leave room for the two-second CSS dissolve between playback updates.
+      if (drone.duration - drone.currentTime <= 2.3) showSanctuaryPhoto();
+    }
+
     drone.addEventListener('playing', () => {
       heroPhoto.classList.add('drone-playing');
       skipVideo.hidden = false;
-    });
+      drone.addEventListener('timeupdate', dissolveBeforeEnd);
+    }, { once: true });
     skipVideo.addEventListener('click', () => {
       drone.pause();
       showSanctuaryPhoto();

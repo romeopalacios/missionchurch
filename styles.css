@@ -251,7 +251,7 @@
   opacity: 0;
 }
 
-.hero-drone, .hero-shade::after { transition: opacity 1.6s ease-in-out; }
+.hero-drone, .hero-shade::after { transition: opacity 2s ease-in-out; }
 .hero-shade.drone-playing::after, .drone-playing .hero-drone {
   opacity: 1;
   transition-duration: 350ms;
