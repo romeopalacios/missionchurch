@@ -123,7 +123,25 @@ document.addEventListener('click', event => {
 const heroPhoto = document.querySelector('.hero-shade');
 if (heroPhoto) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const drone = heroPhoto.querySelector('.hero-drone');
   let frame = 0;
+
+  if (drone && !reducedMotion.matches && !navigator.connection?.saveData) {
+    function showSanctuaryPhoto() {
+      heroPhoto.classList.remove('drone-playing');
+    }
+
+    drone.addEventListener('playing', () => heroPhoto.classList.add('drone-playing'));
+    drone.addEventListener('ended', showSanctuaryPhoto);
+    drone.addEventListener('error', showSanctuaryPhoto);
+    reducedMotion.addEventListener('change', () => {
+      if (!reducedMotion.matches) return;
+      drone.pause();
+      showSanctuaryPhoto();
+    });
+    drone.src = drone.dataset.src;
+    drone.play().catch(showSanctuaryPhoto);
+  }
 
   function fadeHeroPhoto() {
     frame = 0;
