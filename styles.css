@@ -265,3 +265,34 @@ main [id] { scroll-margin-top: 105px; }
   .home-links a { min-height: 56px; }
   main [id] { scroll-margin-top: 86px; }
 }
+
+.home-links a {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+}
+
+.tile-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.home-link-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 20px;
+}
+
+.ministries .ministry-card {
+  overflow: hidden;
+  min-height: auto;
+  padding: 0;
+}
+
+.ministry-content { padding: 22px; }
+.ministry-content p { margin-bottom: 0; }
