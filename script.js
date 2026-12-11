@@ -71,3 +71,28 @@ if (videoPlayer) {
     empty.hidden = episodes.some(button => !button.parentElement.hidden);
   });
 }
+
+menu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+
+if ('IntersectionObserver' in window) {
+  const phoneMotion = window.matchMedia('(max-width: 520px) and (prefers-reduced-motion: no-preference)');
+  if (phoneMotion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('phone-fade');
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+
+    document.querySelectorAll('.home-links a, .gathering-list li, .ministry-card, .about-image').forEach(tile => {
+      observer.observe(tile);
+    });
+  }
+}
