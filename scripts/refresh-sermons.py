@@ -11,9 +11,10 @@ from xml.etree import ElementTree
 
 PODBEAN = "https://feed.podbean.com/joshhershey/feed.xml"
 CHANNEL = "UCNQ81vGxmdIB4VTydLDTIPg"
+UPLOADS = f"UU{CHANNEL[2:]}"
 YOUTUBE = (
     f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}",
-    f"https://www.youtube.com/feeds/videos.xml?playlist_id=UU{CHANNEL[2:]}",
+    f"https://www.youtube.com/feeds/videos.xml?playlist_id={UPLOADS}",
 )
 
 
@@ -29,7 +30,7 @@ def fetch_feed(urls, read_entries):
                 return entries
         except (subprocess.CalledProcessError, ElementTree.ParseError) as error:
             print(f"{url}: {error}", file=sys.stderr)
-    raise SystemExit("No valid entries found. The previous deployment remains live.")
+    return []
 
 
 def audio_entries(feed):
@@ -96,17 +97,28 @@ def refresh(path, audio, videos):
         )
 
     for list_id, rows in (("video-list", video_rows), ("episode-list", audio_rows)):
+        if not rows:
+            continue
         start = f'<ul class="{list_id}" id="{list_id}">'
         markup = replace_once(markup, start + r".*?</ul>", start + "\n" + "\n".join(rows) + "\n</ul>")
 
-    _, video_title, video_id = videos[0]
+    if videos:
+        _, video_title, video_id = videos[0]
+        video_source = f"https://www.youtube-nocookie.com/embed/{video_id}"
+        video_url = f"https://www.youtube.com/watch?v={video_id}"
+    else:
+        video_title = "Latest YouTube uploads"
+        video_source = f"https://www.youtube-nocookie.com/embed/videoseries?list={UPLOADS}"
+        video_url = f"https://www.youtube.com/playlist?list={UPLOADS}"
+        markup = re.sub(r'(data-video="[\w-]+") aria-current="true"', r'\1', markup)
+
     _, audio_title, audio_url = audio[0]
     markup = replace_once(markup, r'https://www.youtube-nocookie.com/embed/[^"]+" title="[^"]*',
-                          f'https://www.youtube-nocookie.com/embed/{video_id}" title="{escape(video_title)}')
+                          f'{video_source}" title="{escape(video_title)}')
     markup = replace_once(markup, r'<p id="video-title" aria-live="polite">.*?</p>',
                           f'<p id="video-title" aria-live="polite">{escape(video_title)}</p>')
     markup = replace_once(markup, r'id="video-link" href="[^"]*',
-                          f'id="video-link" href="https://www.youtube.com/watch?v={video_id}')
+                          f'id="video-link" href="{video_url}')
     markup = replace_once(markup, r'<h4 id="episode-title" aria-live="polite">.*?</h4>',
                           f'<h4 id="episode-title" aria-live="polite">{escape(audio_title)}</h4>')
     markup = replace_once(markup, r'(<audio id="episode-player" controls preload="none") src="[^"]*',
@@ -116,6 +128,10 @@ def refresh(path, audio, videos):
 
 if __name__ == "__main__":
     audio = fetch_feed((PODBEAN,), audio_entries)
+    if not audio:
+        raise SystemExit("No podcast episodes found. The previous deployment remains live.")
     videos = fetch_feed(YOUTUBE, video_entries)
+    if not videos:
+        print("YouTube feed unavailable; using the channel's live uploads playlist.")
     refresh(Path(sys.argv[1]), audio, videos)
     print(f"Refreshed {len(audio)} podcast episodes and {len(videos)} YouTube videos.")
