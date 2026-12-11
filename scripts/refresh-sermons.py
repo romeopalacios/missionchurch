@@ -23,7 +23,9 @@ def fetch_feed(urls, read_entries):
         try:
             xml = subprocess.check_output([
                 "curl", "--fail", "--silent", "--show-error", "--location",
-                "--retry", "2", "--max-time", "15", url,
+                "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "5",
+                "--max-filesize", "4194304", "--retry", "2", "--retry-max-time", "30",
+                "--max-time", "15", url,
             ])
             entries = read_entries(ElementTree.fromstring(xml))
             if entries:
@@ -41,10 +43,10 @@ def audio_entries(feed):
         if enclosure is None or not title or not enclosure.get("type", "").startswith("audio/"):
             continue
         url = enclosure.get("url", "")
-        address = urlsplit(url)
-        if address.scheme != "https" or not address.hostname:
-            continue
         try:
+            address = urlsplit(url)
+            if address.scheme != "https" or address.netloc != "mcdn.podbean.com":
+                continue
             date = parsedate_to_datetime(item.findtext("pubDate") or "")
         except (TypeError, ValueError):
             continue
