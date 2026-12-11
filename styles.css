@@ -218,3 +218,50 @@
 @media (max-width: 520px) {
   .giving-panel .btn { width: 100%; }
 }
+
+.hero {
+  height: auto;
+  min-height: clamp(440px, 46vw, 640px);
+  display: grid;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-shade { background: linear-gradient(0deg, rgba(20, 12, 15, .84), rgba(20, 12, 15, .48)); }
+.hero-inner { padding: 70px 0; }
+.hero p { margin-inline: auto; }
+.hero .actions { justify-content: center; }
+
+.home-links, .gathering-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-links { padding-block: 28px; gap: 16px; }
+.home-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 16px 22px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--wine);
+  font-weight: 700;
+}
+
+.home-links a:hover { border-color: var(--wine); }
+.church-gatherings { background: var(--paper); padding-block: clamp(44px, 7vw, 84px); }
+.gathering-list { list-style: none; margin: 24px 0 0; padding: 0; gap: 24px; }
+.gathering-list li { border-top: 1px solid var(--line); padding-top: 18px; }
+.gathering-list p { margin: 8px 0 14px; color: var(--muted); }
+main [id] { scroll-margin-top: 105px; }
+
+@media (max-width: 520px) {
+  .home-links, .gathering-list { grid-template-columns: 1fr; }
+  .home-links { gap: 8px; }
+  .home-links a { min-height: 56px; }
+  main [id] { scroll-margin-top: 86px; }
+}
