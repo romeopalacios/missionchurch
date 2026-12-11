@@ -217,16 +217,24 @@
   .giving-panel .btn { width: 100%; }
 }
 
+:where(#home) > main .wrap { max-width: 1080px; }
+
 .hero {
   height: auto;
-  min-height: clamp(440px, 46vw, 640px);
+  min-height: clamp(360px, 36vw, 500px);
   display: grid;
   align-items: center;
   text-align: center;
+  background: #20171c;
 }
 
-.hero-shade { background: linear-gradient(0deg, rgba(20, 12, 15, .84), rgba(20, 12, 15, .48)); }
-.hero-inner { padding: 70px 0; }
+.hero-shade {
+  background: linear-gradient(0deg, rgba(20, 12, 15, .84), rgba(20, 12, 15, .48)),
+    url('assets/sanctuary.jpeg') center 47% / cover no-repeat;
+}
+
+.hero .hero-inner { max-width: 600px; padding: 48px 0; }
+.hero h1 { font-size: clamp(38px, 5vw, 64px); }
 .hero p { margin-inline: auto; }
 .hero .actions { justify-content: center; }
 
@@ -320,19 +328,17 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 520px) {
   .hero {
     min-height: 0;
-    background-color: #20171c;
-    background-position: center top;
-    background-size: 100% auto;
   }
 
-  .hero::before {
-    content: "";
-    aspect-ratio: 1536 / 741;
+  .hero-shade {
+    position: static;
+    aspect-ratio: 2.35;
+    max-height: 200px;
+    background: url('assets/sanctuary.jpeg') center 47% / cover no-repeat;
   }
 
-  .hero-shade { display: none; }
-  .hero-inner { padding: 28px 0 32px; }
-  .hero h1 { font-size: clamp(33px, 9.8vw, 50px); margin-bottom: 16px; }
+  .hero .hero-inner { width: calc(100% - 44px); padding: 24px 0 28px; }
+  .hero h1 { font-size: clamp(29px, 8.6vw, 42px); margin-bottom: 14px; }
   .hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .hero .btn { padding-inline: 8px; }
   .visit, .section { padding-block: 44px; }

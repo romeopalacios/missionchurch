@@ -120,6 +120,27 @@ document.addEventListener('click', event => {
   if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
 });
 
+const heroPhoto = document.querySelector('.hero-shade');
+if (heroPhoto) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  function fadeHeroPhoto() {
+    frame = 0;
+    const progress = Math.min(1, Math.max(0, window.scrollY / heroPhoto.offsetHeight));
+    heroPhoto.style.opacity = reducedMotion.matches ? '' : String(1 - progress * 0.85);
+  }
+
+  function scheduleHeroFade() {
+    if (!frame) frame = window.requestAnimationFrame(fadeHeroPhoto);
+  }
+
+  window.addEventListener('scroll', scheduleHeroFade, { passive: true });
+  window.addEventListener('resize', scheduleHeroFade);
+  reducedMotion.addEventListener('change', scheduleHeroFade);
+  scheduleHeroFade();
+}
+
 if ('IntersectionObserver' in window) {
   const phoneMotion = window.matchMedia('(max-width: 520px) and (prefers-reduced-motion: no-preference)');
   if (phoneMotion.matches) {
