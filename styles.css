@@ -374,16 +374,30 @@ a:focus-visible, button:focus-visible {
 
   .hero-shade {
     position: relative;
-    aspect-ratio: 2.35;
-    max-height: 200px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: min(280px, 36svh);
     background: url('assets/sanctuary.jpeg') center 47% / cover no-repeat;
   }
 
   .hero-shade::after { display: none; }
 
-  .hero .hero-inner { width: calc(100% - 44px); padding: 24px 0 28px; }
-  .hero h1 { font-size: clamp(29px, 8.6vw, 42px); margin-bottom: 14px; }
-  .hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hero-video-skip {
+    min-height: 32px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+
+  .hero-video-skip::after {
+    content: "";
+    position: absolute;
+    inset: -7px -5px;
+  }
+
+  .hero .hero-inner { width: calc(100% - 44px); padding: 16px 0 20px; }
+  .hero p { line-height: 1.45; margin-block: 8px 0; }
+  .hero h1 { font-size: clamp(29px, 8.6vw, 42px); margin-bottom: 8px; }
+  .hero .actions { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .hero .btn { padding-inline: 8px; }
   .visit, .section { padding-block: 44px; }
   .visit-grid, .about-grid { grid-template-columns: minmax(0, 1fr); }
