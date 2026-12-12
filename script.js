@@ -120,62 +120,32 @@ document.addEventListener('click', event => {
   if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
 });
 
-const heroPhoto = document.querySelector('.hero-shade');
-if (heroPhoto) {
+const drone = document.querySelector('.hero-drone');
+const videoToggle = document.querySelector('.hero-video-toggle');
+if (drone && videoToggle) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const drone = heroPhoto.querySelector('.hero-drone');
-  const skipVideo = document.querySelector('.hero-video-skip');
-  let frame = 0;
 
-  if (drone && skipVideo && !reducedMotion.matches && !navigator.connection?.saveData) {
-    function showSanctuaryPhoto() {
-      drone.removeEventListener('timeupdate', dissolveBeforeEnd);
-      heroPhoto.classList.remove('drone-playing');
-      if (document.activeElement === skipVideo) {
-        document.querySelector('.hero .primary').focus({ preventScroll: true });
-      }
-      skipVideo.hidden = true;
-    }
-
-    function dissolveBeforeEnd() {
-      // Leave room for the two-second CSS dissolve between playback updates.
-      if (drone.duration - drone.currentTime <= 2.3) showSanctuaryPhoto();
-    }
-
-    drone.addEventListener('playing', () => {
-      heroPhoto.classList.add('drone-playing');
-      skipVideo.hidden = false;
-      drone.addEventListener('timeupdate', dissolveBeforeEnd);
-    }, { once: true });
-    skipVideo.addEventListener('click', () => {
-      drone.pause();
-      showSanctuaryPhoto();
-    });
-    drone.addEventListener('ended', showSanctuaryPhoto);
-    drone.addEventListener('error', showSanctuaryPhoto);
-    reducedMotion.addEventListener('change', () => {
-      if (!reducedMotion.matches) return;
-      drone.pause();
-      showSanctuaryPhoto();
-    });
-    drone.src = drone.dataset.src;
-    drone.play().catch(showSanctuaryPhoto);
+  function updateVideoButton() {
+    videoToggle.textContent = drone.paused ? 'Play video' : 'Pause video';
+    videoToggle.hidden = false;
   }
 
-  function fadeHeroPhoto() {
-    frame = 0;
-    const progress = Math.min(1, Math.max(0, window.scrollY / heroPhoto.offsetHeight));
-    heroPhoto.style.opacity = reducedMotion.matches ? '' : String(1 - progress * 0.85);
+  function playDrone() {
+    drone.play().catch(updateVideoButton);
   }
 
-  function scheduleHeroFade() {
-    if (!frame) frame = window.requestAnimationFrame(fadeHeroPhoto);
-  }
+  drone.addEventListener('playing', updateVideoButton);
+  drone.addEventListener('pause', updateVideoButton);
+  videoToggle.addEventListener('click', () => {
+    if (drone.paused) playDrone();
+    else drone.pause();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) drone.pause();
+  });
 
-  window.addEventListener('scroll', scheduleHeroFade, { passive: true });
-  window.addEventListener('resize', scheduleHeroFade);
-  reducedMotion.addEventListener('change', scheduleHeroFade);
-  scheduleHeroFade();
+  if (reducedMotion.matches || navigator.connection?.saveData) updateVideoButton();
+  else playDrone();
 }
 
 if ('IntersectionObserver' in window) {
